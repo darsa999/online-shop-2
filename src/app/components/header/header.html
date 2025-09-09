@@ -1,0 +1,28 @@
+<mat-toolbar color="primary">
+  <button mat-button routerLink="/">Online Shop</button>
+
+  <span class="spacer"></span>
+
+  @if (authService.isLoggedIn()) {
+    <button mat-icon-button routerLink="/cart">
+      <mat-icon [matBadge]="cartItemCount" matBadgeColor="warn">shopping_cart</mat-icon>
+    </button>
+    <button mat-button routerLink="/profile">
+      <mat-icon>account_circle</mat-icon>
+      პროფილი
+    </button>
+    <button mat-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      გასვლა
+    </button>
+  } @else {
+    <button mat-button routerLink="/login">
+      <mat-icon>login</mat-icon>
+      შესვლა
+    </button>
+    <button mat-button routerLink="/register">
+      <mat-icon>person_add</mat-icon>
+      რეგისტრაცია
+    </button>
+  }
+</mat-toolbar>

@@ -1,0 +1,80 @@
+@if (product) {
+  <div class="product-detail-container">
+    <div class="product-main-info">
+      <div class="product-image">
+        <img [src]="product.images[0]" [alt]="product.title">
+      </div>
+      <div class="product-info">
+        <h1>{{product.title}}</h1>
+        <p class="price">{{product.price.current | currency}}</p>
+        <p class="brand">ბრენდი: {{product.brand}}</p>
+        <p class="release-date">გამოშვების თარიღი: {{product.issueDate | date:'mediumDate'}}</p>
+        <p class="stock">საწყობში: {{product.stock}} ერთეული</p>
+        @if (product.rating) {
+          <p class="rating">
+            <span class="stars">
+              @for (star of getStars(product.rating); track $index) {
+                <mat-icon>{{star}}</mat-icon>
+              }
+            </span>
+            <span class="rating-count">({{product.rating}} შეფასება)</span>
+          </p>
+        }
+        @if (product.stock === 0) {
+          <p class="out-of-stock">Out of Stock</p>
+        }
+        <div class="actions">
+          @if (quantityInCart === 0) {
+            <button mat-raised-button color="primary" (click)="addToCart()" [disabled]="product.stock === 0">
+              კალათაში დამატება
+            </button>
+          } @else {
+            <div class="quantity-control">
+              <button mat-icon-button (click)="decreaseQuantity()">
+                <mat-icon>remove</mat-icon>
+              </button>
+              <span>{{ quantityInCart }}</span>
+              <button mat-icon-button (click)="increaseQuantity()" [disabled]="quantityInCart >= product.stock">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+          }
+          <button mat-raised-button color="accent" (click)="openRatingDialog()">შეფასება</button>
+        </div>
+      </div>
+    </div>
+
+    <mat-tab-group>
+      <mat-tab label="დეტალები">
+        <div class="tab-content">
+          <h3>პროდუქტის აღწერა</h3>
+          <p>{{product.description}}</p>
+          <div class="additional-details">
+            <p><strong>კატეგორია:</strong> {{product.category.name}}</p>
+            <p><strong>მწარმოებელი:</strong> {{product.brand}}</p>
+            <p><strong>კოდი:</strong> {{product._id}}</p>
+          </div>
+        </div>
+      </mat-tab>
+      <mat-tab label="შეფასებები">
+        <div class="tab-content">
+          @if (reviews.length > 0) {
+            @for (review of reviews; track review) {
+              <div class="review-item">
+                <div class="reviewer-name">{{review.name}}</div>
+                <div class="review-stars">
+                  @for (star of getStars(review.rating); track $index) {
+                    <mat-icon>{{star}}</mat-icon>
+                  }
+                </div>
+                <div class="review-date">{{review.date | date:'mediumDate'}}</div>
+              </div>
+            }
+          } @else {
+            <p class="no-reviews">ამ პროდუქტს ჯერ არ აქვს შეფასებები</p>
+          }
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+}

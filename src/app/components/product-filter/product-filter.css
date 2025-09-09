@@ -1,0 +1,35 @@
+.filter-sidebar {
+  width: 250px;
+  padding: 16px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.price-range {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+mat-form-field {
+  width: 100%;
+}
+.rating-value {
+  margin-top: 8px;
+  text-align: center;
+  color: #666;
+}
+mat-slider {
+  width: 100%;
+  margin: 10px 0;
+}
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+}
+.category-image {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  vertical-align: middle;
+}

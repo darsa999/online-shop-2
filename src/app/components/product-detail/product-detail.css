@@ -1,0 +1,96 @@
+.product-detail-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.product-main-info {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.product-image {
+  flex: 0 0 400px;
+}
+
+.product-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.price {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1976d2;
+  margin: 20px 0;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.brand, .release-date, .stock {
+  margin: 10px 0;
+  color: #666;
+}
+
+.rating {
+  margin: 20px 0;
+}
+
+.stars {
+  color: gold;
+  margin-right: 10px;
+}
+
+.rating-count {
+  color: #666;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.tab-content {
+  padding: 20px;
+}
+
+.additional-details {
+  margin-top: 20px;
+}
+
+.review-item {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.reviewer-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.review-stars {
+  color: gold;
+  margin: 5px 0;
+}
+
+.review-date {
+  color: #666;
+  font-size: 0.9em;
+}
+
+.no-reviews {
+  text-align: center;
+  color: #666;
+  padding: 20px;
+}
